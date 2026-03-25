@@ -1,0 +1,44 @@
+mkdir Projeto
+mkdir Documentos
+mkdir Imagens
+mkdir Backuo
+del Backuo
+S
+del Documentos
+S
+del Imagens
+S
+cd Projeto
+mkdir Documentos
+mkdir Imagens
+mkdir Backup
+mkdir Temporário
+notepad leia-me.txt
+cd Temporário
+echo Log de teste do sistema > Temporário\sistema.log
+echo Log de teste do sistema > \sistema.log
+echo Log de teste do sistema > sistema.log
+dir
+cd ..
+copy leia-me.txt Backup
+copy \Temporário\sistema.log \Backup\
+copy sistema.log Backup
+copy \Temporário\sistema.log Backup
+copy sistema.log \Backup\
+move sistema.log Backup
+move Temporario\sistema.log Backup
+cd Temporário
+move sistema.log ..\Backup
+dir
+cd ..
+del Temporario\*.log
+del Temporario\.log
+echo %date% %time% - Arquivos movidos e pasta compactada >> historico.log
+powershell Compress-Archive -Path .\Backup\* -DestinationPath .\Backup.zip -Force
+git init
+git add .
+git commit -m "Projeto estruturado, log gerado e backup compactado"
+git remote add origin https://github.com/camiletambolato/S1_R1---AT4_SOP.git
+git branch -M main
+git push -u origin main
+doskey /history > historico.txt
